@@ -1,5 +1,6 @@
 import json,os,re,sys
 L='happy yay wonderful delighted celebrate glad sunshine sad sorry hug comfort gentle tissues heart tired rest nap cozy recharge cheer pillow anxious breathe steady safe calm slowly grounded angry vent unfair fuming rant frustrating steam excited thrilling buzzing woohoo eager ecstatic hype lonely company together friend beside alone visit bored game puzzle adventure explore riddle quest'.split()
+M={L[i]:L[i+1]for i in range(0,56,7)}
 W=lambda s:re.findall(r'[^\W_]+',s)
 N=lambda s:[w for w in W(s)if w[0].isupper()and w!='I']
 def s(c):
@@ -21,7 +22,7 @@ def s(c):
  l=None
  for t in h[::-1]:
   if t[:11]=='companion: ':l=[x.lower()for x in W(t[11:])];break
- d=L[L.index(m)+1]
+ d=M[m]
  a=' and '.join(r)+' with you'if r else 'you'
  p=n+', '+d+', thinking of '+a+', always here for you'
  if l and[x.lower()for x in W(p)]==l:p+=' again'
